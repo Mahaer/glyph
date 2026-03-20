@@ -1,0 +1,28 @@
+/*
+ * @NOTE: Prepend a `~` to css file paths that are in your node_modules
+ *        See https://github.com/webpack-contrib/sass-loader#imports
+ */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    user-select: none;
+}
+body {
+    background: transparent;
+    color-scheme: light only;
+    font-family: "Segoe UI", sans-serif;
+    overflow: hidden;
+}
+:root {
+  --bg-1: #1e1e1e;
+  --bg-2: #252525;
+  --bg-3: #2d2d2d;
+  --bg-hover: #333333;
+  --accent: #0078d4;
+  --text-1: #ffffff;
+  --text-2: #b3b3b3;
+  --text-3: #808080;
+  --border: #3f3f3f;
+  --danger: #e81123;
+}

@@ -1,0 +1,1495 @@
+header {
+    -webkit-app-region: drag;
+    background: var(--bg-2);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 40px;
+    border-bottom: 1px solid var(--border);
+    padding: 0 0 0 15px;
+}
+header h1 {
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    color: var(--text-1);
+}
+header button {
+    -webkit-app-region: no-drag;
+    background: transparent;
+    border: none;
+    font-size: 20px;
+    color: var(--text-1);
+    width: 46px;
+    height: 40px;
+    cursor: pointer;
+    transition: background 0.05s;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+header button:hover {
+    background: var(--danger);  
+}
+
+.main {
+  height: calc(100vh - 40px);
+  display: flex;
+}
+.sidebar {
+  background: var(--bg-2);
+  width: 220px;
+  border-right: 1px solid var(--border);
+  overflow-y: auto;
+  padding: 10px 0;
+}
+.sidebar::-webkit-scrollbar {
+  width: 8px;
+}
+.sidebar::-webkit-scrollbar-thumb {
+  background: var(--bg-hover);
+  border-radius: 4px;
+}
+.sidebar h2 {
+  color: var(--text-3);
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin: 20px 15px 8px;
+}
+.sidebar ul {
+  list-style: none;
+}
+.sidebar li {
+  padding: 8px 15px;
+  font-size: 13px;
+  cursor: pointer;
+  color: var(--text-2);
+  transition: all 0.1s;
+  border-left: 3px solid transparent;
+}
+.sidebar li:hover {
+  background: var(--bg-hover);
+  color: var(--text-1);
+}
+.sidebar li.active {
+  background: var(--bg-3);
+  color: var(--text-1);
+  border-left-color: var(--accent);
+}
+
+.content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 30px;
+  background: var(--bg-1);
+  color: var(--text-1);
+}
+.content::-webkit-scrollbar {
+  width: 10px;
+}
+.content::-webkit-scrollbar-thumb {
+  background: var(--bg-hover);
+  border-radius: 5px;
+}
+.panel {
+  display: none;
+  animation: fadeIn 0.1s;
+}
+.panel.active {
+  display: block;
+}
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.panel h2 {
+  font-size: 24px;
+  margin-bottom: 5px;
+}
+
+.subtitle {
+  color: var(--text-2);
+  font-size: 13px;
+  margin-bottom: 20px;
+}
+.field {
+  margin-bottom: 25px;
+}
+.field small {
+  display: block;
+  color: var(--text-3);
+  font-size: 12px;
+  margin-top: 5px;
+}
+.field > label {
+  font-size: 13px;
+  font-weight: 500;
+  margin-bottom: 10px;
+}
+.field > label:not(.checkBoxLabel){
+  display: block;
+}
+.field input[type="text"] {
+  padding: 8px 12px;
+  background: var(--bg-3);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  color: var(--text-1);
+  font-size: 13px;
+}
+.field input[type="radio"] {
+  margin-right: 8px;
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+  accent-color: var(--accent);
+  transform: scale(1.1);
+}
+.field input[type="checkbox"] {
+  margin-right: 8px;
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+  accent-color: var(--accent);
+}
+.checkBoxLabel {
+  display: flex;
+  align-items: center;
+  width: fit-content;
+}
+.checkBoxLabel > .disableRadioBoxLabel{
+  text-decoration: line-through;
+  opacity: 0.6;
+  transition: 0.1s;
+}
+.slider {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+.slider input {
+  flex: 1;
+  height: 4px;
+  background: var(--bg-3);
+  border-radius: 2px;
+  outline: none;
+  cursor: pointer;
+  accent-color: var(--accent);
+}
+.slider span {
+  min-width: 60px;
+  text-align: right;
+  font-size: 13px;
+  color: var(--text-2);
+  font-family: 'Courier New', monospace;
+}
+.buttonChoices {
+  display: flex;
+  gap: 8px;
+}
+.buttonChoices button {
+  padding: 8px 16px;
+  background: var(--bg-3);
+  border: 1px solid var(--border);
+  color: var(--text-2);
+  border-radius: 4px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.15s;
+  width: 100px;
+}
+.buttonChoices button:hover {
+  background: var(--bg-hover);
+  color: var(--text-1);
+}
+.buttonChoices button.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: white;
+}
+.colorSwatch.selected{
+  border-color: var(--accent);
+}
+.hueSlider {
+  width: 100%;
+  height: 12px;
+  border-radius: 6px;
+  outline: none;
+  cursor: pointer;
+  background: linear-gradient(to right, 
+    hsl(0, 70%, 55%),
+    hsl(30, 70%, 55%),
+    hsl(60, 70%, 55%),
+    hsl(90, 70%, 55%),
+    hsl(120, 70%, 55%),
+    hsl(150, 70%, 55%),
+    hsl(180, 70%, 55%),
+    hsl(210, 70%, 55%),
+    hsl(240, 70%, 55%),
+    hsl(270, 70%, 55%),
+    hsl(300, 70%, 55%),
+    hsl(330, 70%, 55%),
+    hsl(360, 70%, 55%)
+  ) !important;
+  -webkit-appearance: none;
+  appearance: none;
+}
+.quickColors {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.quickColors div {
+  width: 40px;
+  height: 40px;
+  border-radius: 4px;
+  border: 2px solid var(--border);
+  cursor: pointer;
+  transition: transform 0.15s;
+}
+.quickColors div:hover {
+  transform: scale(1.1);
+  border-color: var(--accent);
+}
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-bottom: 12px;
+}
+.listItem {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 12px;
+  background: var(--bg-2);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  max-height: 10000px; 
+  overflow: hidden;
+  transition: max-height 0 0.15s ease;
+}
+.listItem.hidden {
+  max-height: 0;
+  padding: 0 12px;
+  border-width: 0;
+  transition: max-height 0 0.15s ease, padding 0 0.15s ease, border-width 0.15s ease;
+}
+.badge {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  justify-content: center;
+  background: var(--accent);
+  color: white;
+  font-weight: bold;
+  font-size: 18px;
+  border-radius: 4px;
+  flex-shrink: 0;
+  position: relative;
+  align-items: center;
+}
+.fullBadge{
+  position: absolute;
+  top: 0;
+  left: 0;
+  min-height: 40px;
+  min-width: 40px;
+  max-width: 720px;
+  border-radius: 4px;
+  background: var(--accent);
+  display: none;
+  align-items: center;
+  padding: 8px 6px;
+  width: max-content;
+  white-space: normal;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  word-break: break-word;
+  flex-wrap: wrap;
+}
+.badge:hover .fullBadge{
+  display: flex;
+}
+.arrow {
+  color: var(--text-3);
+  font-size: 16px;
+}
+.listItem div:not(.displayGrid):not(.displayGrid *) {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0
+}
+.displayGrid{
+  container-type: size;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+.displayGrid > div:first-child{
+  display: grid;
+  gap: 2px;
+  padding: 3px;
+  height: 85cqh;
+  background: var(--bg-1);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+}
+.displayGrid > div:first-child > div{
+  border: 1px solid var(--border);
+  background-color: var(--bg-3);
+} 
+.displayGrid > div:last-child{
+  height: 15cqh;
+}
+.displayGrid > div:last-child > div{
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.listItem div strong {
+  font-size: 14px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.listItem div small {
+  font-size: 12px;
+  color: var(--text-3);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.listItem button {
+  width: 24px;
+  height: 32px;
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  color: var(--text-2);
+  cursor: pointer;
+  font-size: 14px;
+  transition: all 0.15s;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 18px;
+}
+.listItem button:hover {
+  background: var(--bg-hover);
+  color: var(--text-1);
+}
+.primaryButtonStyle{
+  padding: 10px 20px;
+  background: var(--accent);
+  border: none;
+  color: white;
+  border-radius: 4px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  opacity: 1;
+  transition: opacity 0.15s;
+}
+.primaryButtonStyle:hover {
+  background: var(--accent);
+  opacity: 0.8 !important;
+}
+.primaryButtonStyle.disabled{
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.secondaryButtonStyle {
+  padding: 10px 20px;
+  background: var(--bg-3);
+  border: 1px solid var(--border);
+  color: var(--text-1);
+  border-radius: 4px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.15s;
+  margin-right: 10px;
+  margin-top: 10px;
+}
+.secondaryButtonStyle:hover {
+  background: var(--bg-hover);
+}
+.editBtn{
+  opacity: 1;
+  transition: 0.15s ease;
+}
+.editBtn.hidden{
+  opacity: 0.4;
+  transition: opacity 0.15s ease;
+  cursor: not-allowed;
+}
+.editBtn.hidden:hover{
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text-2);
+}
+.formTemplate {
+  background-color: var(--bg-2);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 0px 12px;
+  opacity: 0;
+  visibility: hidden;
+  max-height: 0;
+  transition: opacity 0.15s ease, transform 0.15s ease, max-height 0.15s ease, visibility 0s 0.15s, padding 0.15s;
+  pointer-events: none;
+  overflow: hidden;
+  transform: translateY(-10px);
+} 
+.formTemplate.showOverflow {
+  overflow: visible !important;
+}
+.formTemplate.active {
+  opacity: 1;
+  visibility: visible;
+  padding: 12px;
+  max-height: 100000px;
+  pointer-events: auto;
+  transform: translateY(0);
+  transition: opacity 0.15s ease, transform 0.15s ease, max-height .25s ease, visibility 0s 0s;
+  margin-bottom: 5px;
+}
+.formTemplate h2{
+  font-size: 20px;
+  margin-bottom: 8px;
+}
+.formTemplate .subtitle{
+  margin-bottom: 24px;
+}
+.formTemplate .formGroup{
+  margin-bottom: 20px;
+}
+.formTemplate label{
+  display: block;
+  margin-bottom: 8px;
+  font-size: 14px;
+  font-weight: 500;
+}
+.formTemplateDefaultInput{
+  width: 100%;
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  color: var(--text-1);
+  background: var(--bg-1);
+  transition: border-color 0.1s;
+}
+.formTemplateDefaultInput.error{
+  border-color: var(--danger);
+}
+.formTemplateDefaultInput:focus{
+  border-color: var(--accent);
+  outline: none;
+}
+.formTemplateDefaultInput::placeholder{
+  color: var(--text-3);
+  opacity: 1;
+}
+.helperText {
+  font-size: 12px;
+  color: var(--text-3);
+  margin-top: 6px;
+}
+.tagInputContainer{
+  position: relative;
+}
+.tagInputWrapper{
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  color: var(--text-1);
+  background: var(--bg-1);
+  transition: border-color 0.1s;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0px;
+}
+.tagInputWrapper.error{
+  border-color: var(--danger);
+}
+.tagInputWrapper:focus-within{
+  border-color: var(--accent);
+}
+.tagInputWrapper input{
+  flex: 1;
+  min-width: 100px;
+  border: none;
+  background: transparent;
+  outline: none;
+  color: var(--text-1);
+  padding: 8px 12px;
+}
+.tagInputWrapper input::placeholder{
+  color: var(--text-3);
+}
+.charPicker{
+  display: block;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background: var(--bg-2);
+  border: 1px solid var(--border);
+  margin-top: 4px;
+  padding: 8px 12px;
+  z-index: 100;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  border-radius: 4px;
+}
+.charPicker > div:first-child{
+  font-size: 12px;
+  color: var(--text-3);
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.charGrid{
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(36px, 1fr));
+  gap: 6px;
+}
+.charGrid button{
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-3);
+  border: 1px solid var(--border);
+  color: var(--text-1);
+  font-size: 14px;
+  border-radius: 4px;
+  transition: all 0.15s;
+  cursor: pointer;
+  font-weight: bold;
+  padding: 0 16px;
+}
+.charGrid button:hover {
+  background: var(--accent);
+  color: white;
+  border-color: var(--accent);
+}
+.charGrid button.disabled{
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+.charGrid button.disabled:hover {
+  background: var(--bg-3);
+  color: var(--text-1);
+  border-color: var(--border);
+  transform: none;
+}
+.tagsContainer{
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 8px 0
+}
+.formActions{
+  margin-top: 24px;
+  padding-top: 0;
+  border-top: 1px solid var(--border);
+  display: flex;
+  gap: 4px;
+}
+.formActions button{
+  flex: 1;
+  display: flex;
+  justify-content: center;
+}
+.formActions .primaryButtonStyle{
+  margin-top: 10px;
+}
+.fileInputGroup{
+  display: flex;
+  gap: 8px;
+}
+.fileInputGroup input[type="text"]{
+  flex: 1;
+}
+.fileInputGroup button{
+  padding: 10px 16px;
+  border: none;
+  border-radius: 4px;
+  background: var(--bg-3);
+  color: var(--text-1);
+  border: 1px solid var(--border);
+  transition: all 0.15s;
+  cursor: pointer;
+  width: fit-content;
+}
+.fileInputGroup button:hover{
+  background: var(--bg-hover);
+}
+.selectedTag{
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--accent);
+  color: white;
+  border-radius: 4px;
+  font-size: 14px;
+  font-weight: 500;
+  padding: 2px 8px;
+}
+.selectedTag button{
+  background: none;
+  border: none;
+  color: white;
+  cursor: pointer;
+  font-size: 18px;
+  line-height: 1.5;
+  padding: 0;
+  margin-left: 2px;
+  opacity: 0.8;
+  transition: opacity 0.15s;
+}
+.selectedTag button:hover {
+  opacity: 1;
+}
+.errorText{
+  color: var(--danger);
+  margin-left: 8px;
+  font-weight: 400;
+}
+.openFormBtn {
+  pointer-events: none;
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.15s ease, visibility 0s 0s;
+  width: fit-content;
+  padding: 10px 70px;
+}
+.openFormBtn:not(.hidden) {
+  visibility: visible;
+  opacity: 1;
+  pointer-events: auto;
+  transition: opacity 0.15s 0.05s ease, visibility 0s 0.15s;
+}
+.errorMessage{
+  color: var(--danger);
+  font-size: 14px;
+  margin-top: 6px;
+}
+.systemFunctionCheckbox{
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.systemFunctionCheckbox label{
+  margin: 0;
+}
+.systemFunctionContainer{
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.systemFunctionContainer label{
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  margin: 0;
+}
+.systemFunctionContainer .dropdown{
+  position: relative;
+  flex: 1;
+}
+.systemFunctionContainer .dropdown .selected{
+  height: 36px;
+  background-color: var(--bg-1);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 12px;
+  font-size: 14px;
+  transition: border-color 0.1s;
+}
+.systemFunctionContainer .dropdown .selected.error{
+  border-color: var(--danger);
+}
+.systemFunctionContainer .dropdown .selected > span{
+  flex: 1;
+}
+.systemFunctionContainer .dropdown .selected .spanParent{
+  display: flex;
+  justify-content: space-between;
+}
+.systemFunctionContainer .dropdown .selected .placeholder{
+  color: var(--text-3);
+}
+.systemFunctionContainer .dropdown .selected > span:first-child:not(.placeholder){
+  font-weight: 500;
+  color: var(--text-1);
+}
+.systemFunctionContainer .dropdown .selected .spanParent > span:first-child{
+  color: var(--text-2);
+  font-weight: normal;
+}
+.systemFunctionContainer .dropdown .selected .dropdownArrow{
+  color: var(--text-2);
+}
+.systemFunctionContainer .dropdown .optionsWrapper{
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  height: auto;
+  padding-bottom: 50px;
+}
+.systemFunctionContainer .dropdown .optionsWrapper .options{
+  background-color: var(--bg-2);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  margin-top: 4px;
+  padding: 8px 0;
+}
+.systemFunctionContainer .dropdown .optionsWrapper .options .optionGroup{
+  margin-bottom: 12px;
+}
+.systemFunctionContainer .dropdown .optionsWrapper .options .optionGroup:last-child{
+  margin-bottom: 0;
+}
+.systemFunctionContainer .dropdown .optionsWrapper .options .optionGroup .optionGroupLabel{
+  font-size: 12px;
+  color: var(--text-3);
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin: 0 12px;
+  margin-bottom: 6px;
+}
+.systemFunctionContainer .dropdown .optionsWrapper .options .optionGroup .option{
+  padding: 2px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background 0.15s;
+  display: flex;
+  font-size: 14px;
+}
+.systemFunctionContainer .dropdown .optionsWrapper .options .optionGroup .option.disabled{
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+.systemFunctionContainer .dropdown .optionsWrapper .options .optionGroup .option.disabled:hover{
+  background: var(--bg-2);
+}
+.systemFunctionContainer .dropdown .optionsWrapper .options .optionGroup .option:hover{
+  background: var(--bg-3);
+}
+.systemFunctionContainer .dropdown .optionsWrapper .options .optionGroup .option div{
+  flex: 1;
+}
+.systemFunctionContainer .dropdown .optionsWrapper .options .optionGroup .option div:first-child{
+  font-weight: 500;
+  color: var(--text-1);
+}
+.systemFunctionContainer .dropdown .optionsWrapper .options .optionGroup .option div:last-child{
+  color: var(--text-2);
+}
+.formTemplateCheckbox{
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 12px;
+}
+.formTemplateCheckbox label{
+  margin: 0;
+}
+.formTemplateCheckbox input[type="checkbox"]{
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+  accent-color: var(--accent);
+}
+.progressBar {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  margin-bottom: 24px;
+  padding: 0 20px;
+  position: relative;
+}
+.progressStep {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  position: relative;
+}
+.progressStep:last-child {
+  flex: 0;
+}
+.stepCircle {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background-color: var(--bg-3);
+  border: 2px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  color: var(--text-2);
+  transition: all 0.2s;
+  z-index: 1;
+  position: relative;
+}
+.stepCircle.active {
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: white;
+  transform: scale(1.1);
+}
+.stepCircle.completed {
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: white;
+}
+.stepLine {
+  flex: 1;
+  height: 2px;
+  background-color: var(--border);
+  position: relative;
+  overflow: hidden;
+}
+.stepLine::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 0;
+  background-color: var(--accent);
+  transition: width 0.2s linear;
+}
+.stepLine.completed::after {
+  width: 100%;
+} 
+.workspacePanel{
+  border: 1px solid var(--border);
+  padding: 15px 15px 0;
+  border-radius: 4px;
+  background-color: var(--bg-3);
+}
+.workspacePanelSeparator{
+  background-color: var(--bg-3);
+  height: 2px;
+  border: none;
+  margin: 12px 0;
+}
+.workspaceFormButtonGroup{
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  opacity: 1;
+  max-height: auto;
+  transition: max-height 0.25s ease-in-out, opacity 0.25s ease-in-out;
+}
+.workspaceFormButtonGroup h4{
+  text-transform: uppercase;
+  font-size: 16px;
+  letter-spacing: 0.8px;
+}
+.workspaceFormButtonGroup button{
+  flex: 1;
+}
+.workspaceFormButtonGroup.hidden{
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.25s ease-in-out, opacity 0.25s ease-in-out;
+  opacity: 0;
+}
+.monitorSelection{
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.monitorSelection *{
+  margin: 0 !important;
+}
+.monitorSelection > div:last-child{
+  position: relative;
+}
+.monitorSelection > div:last-child > div:first-child{
+  background-color: var(--bg-3);
+  border: 2px solid var(--border);
+  border-radius: 3px;
+  padding: 4px 10px;
+  width: 100px;
+  display: flex;
+  cursor: pointer;
+}
+.monitorSelection > div:last-child > div:first-child > span:last-child{
+  position: absolute;
+  right: 10px;
+}
+.monitorSelection > div:last-child > .monitorOptions{
+  background-color: var(--bg-3);
+  border: 2px solid var(--border);
+  border-radius: 3px;
+  width: 100%;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 4px 0;
+}
+.monitorSelection > div:last-child > .monitorOptions button{
+  width: 100%;
+  background-color: var(--bg-3);
+  border: none;
+  color: var(--text-1);
+  font-size: 14px;
+  transition: background-color 0.1s;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  padding: 0 10px;
+}
+.monitorSelection > div:last-child > .monitorOptions button:hover{
+  background-color: var(--bg-hover);
+}
+.monitorBounds{
+  font-size: 12px;
+  color: var(--text-2);
+}
+.monitorGridConfig{
+  margin-top: 15px;
+  background-color: var(--bg-2);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 12px;
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+.monitorGridConfig .helperText{
+  margin-bottom: 24px !important;
+}
+.monitorGridConfig > div:first-child{
+  flex: 1;
+}
+.monitorGridConfig > div:first-child div:not(.monitorSelection) > div{
+  display: flex;
+  gap: 8px;
+  margin-bottom: 4px;
+  align-items: center;
+}
+.monitorGridConfig h3{
+  margin-bottom: 4px;
+}
+.monitorGridConfig label{
+  margin: 0;
+  font-size: 16px;
+  font-weight: 500;
+}
+.monitorGridConfig input[type="number"]{
+  width: 80px;
+  padding: 4px 6px;
+  background: var(--bg-3);
+  border: 2px solid var(--border);
+  border-radius: 4px;
+  color: var(--text-1);
+  font-size: 14px;
+  transition: border-color 0.1s;
+}
+.monitorGridConfig input[type="number"]:focus{
+  border-color: var(--accent);
+  outline: none;
+}
+.monitorGridConfig input[type=number]::-webkit-outer-spin-button,
+.monitorGridConfig input[type=number]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+.monitorGridConfig input[type=number] {
+  -moz-appearance: textfield;
+  appearance: none;
+}
+.monitorGridWrapper{
+  flex: 3;
+  height: 300px;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  min-width: 0;
+  container-type: size;
+}
+.monitorGridWrapper > div{
+  background-color: var(--bg-1);
+  border-radius: 4px;
+  border: 1px solid var(--border);
+  display: grid;
+  gap: 4px;
+  padding: 4px;
+  width: auto;
+  max-width: 100%;
+}
+.monitorGridWrapper > div div{
+  border: 1px solid var(--border);
+  background-color: var(--bg-3);
+  opacity: 1;
+  border-radius: 4px;
+  transition: 0.1s;
+  margin: 0;
+}
+.monitorGridWrapper > div div:hover{
+  background-color: var(--accent);
+}
+.gridEnabledField, .enabledField {
+  opacity: 0;
+  transform: translateY(-15px);
+  transition: all 0.15s ease-in-out;
+  pointer-events: none;
+}
+.gridEnabledField.active, .enabledField.active {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: all;
+}
+.workspaceGridEnabledField {
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  transform: translateY(-15px);
+  transition: all 0.25s ease-in-out;
+}
+.workspaceGridEnabledField.active {
+  max-height: 1000px;
+  opacity: 1;
+  transform: translateY(0);
+}
+.workspaceStepPanel{
+  position: relative;
+  overflow: hidden;
+}
+.workspaceFormStep,
+.workspaceFormStepSecondary {
+  position: absolute;
+  width: 100%;
+  opacity: 0;
+  transition: opacity 0.25s ease-in-out, transform 0.25s ease-in-out;
+  pointer-events: none;
+  z-index: 20;
+}
+.workspaceFormStep {
+  transform: translateX(-100%);
+}
+.workspaceFormStep.active {
+  position: relative;
+  opacity: 1;
+  transform: translateX(0);
+  pointer-events: auto;
+}
+.workspaceFormStepSecondary {
+  transform: translateX(100%);
+}
+.workspaceFormStepSecondary.active {
+  position: relative;
+  opacity: 1;
+  transform: translateX(0);
+  pointer-events: auto;
+}
+.workspaceFormStep.faded > *{
+  opacity: 0.4;
+}
+.workspaceFormStep.faded *{
+  pointer-events: none;
+}
+.workspaceStepFormErrorMessage{
+  position: absolute;
+  opacity: 1 !important;
+  color: var(--danger);
+  font-size: 20px;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+.executionField{
+  opacity: 1;
+  pointer-events: auto;
+  transition: opacity 0.1s, transform 0.1s;
+  transform: translateY(0);
+}
+.executionField.hidden{
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.1s, transform 0.1s;
+  transform: translateY(-10px);
+}
+.shortcutsList{
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.shortcutsListItem{
+  display: flex;
+  align-items: center;
+  padding: 15px;
+  background: var(--bg-2);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+.shortcutsListItem > div{
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  flex: 1;
+}
+.shortcutsListItem > div:first-child{
+  gap: 12px;
+}
+.shortcutsListItem > div:first-child > div:first-child{
+  text-transform: uppercase;
+  font-weight: 500;
+  letter-spacing: 0.8px;
+  white-space: nowrap;
+}
+.shortcutsListItem .arrow{
+  transform: scaleX(2) scaleY(1.2);
+  margin-right: 16px;
+}
+.shortcutsListItem kbd {
+  padding: 4px 8px;
+  background: var(--bg-3);
+  border: 2px solid var(--border);
+  border-radius: 3px;
+  font-size: 18px;
+  font-family: 'Courier New', monospace;
+  box-shadow: 0 2px 0 var(--accent);
+}
+.shortcutsListItem .kbd {
+  padding: 0;
+  background: var(--bg-3);
+  border: 2px solid var(--border);
+  border-radius: 3px;
+  font-size: 18px;
+  font-family: 'Courier New', monospace;
+  box-shadow: 0 2px 0 var(--accent);
+  transition: border-color 0.1s, box-shadow 0.1s;
+  width: fit-content;
+  position: relative;
+}
+.shortcutsListItem .kbd p{
+  width: 36px;
+  font-family: 'Courier New', monospace;
+}
+.shortcutsListItem .kbd > div:first-child{
+  cursor: pointer;
+  padding: 4px 8px;
+  padding-right: 30px;
+}
+.shortcutsListItem .kbd > div:first-child > span{
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  translate: 0 -52%;
+}
+.shortcutsListItem > div:last-child > span{
+  font-size: 18px;
+  font-weight: 800;
+  margin: 0 16px;
+}
+.shortcutsListItem > div:last-child > div > .kbdDropdown{
+  position: absolute;
+  right: -2px;
+  top: 100%;
+  background: var(--bg-2);
+  padding: 8px 12px;
+  padding-bottom: 16px;
+  display: flex;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  border-top-right-radius: 0;
+  box-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+  z-index: 100;
+}
+.shortcutsListItem > div:last-child > div > .kbdDropdown > div{
+  width: 150px;
+}
+.shortcutsListItem > div:last-child > div > .kbdDropdown > div h3{
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  width: fit-content;
+  letter-spacing: 0.7px;
+  font-size: 16px;
+  white-space: nowrap;
+}
+.shortcutsListItem > div:last-child > div > .kbdDropdown > div kbd{
+  transition: background-color 0.1s, font-weight 0.1s;
+  background: var(--bg-3);
+}
+.shortcutsListItem > div:last-child > div > .kbdDropdown > div kbd:hover{
+  background: var(--bg-hover);
+  cursor: pointer;
+  font-weight: 900;
+}
+.shortcutsListItem > div:last-child > div > .kbdDropdown > div > div{
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.dimmed {
+  opacity: 0.5;
+}
+.dimmed:hover{
+  cursor: not-allowed !important;
+  background: var(--bg-3) !important;
+  font-weight: 400 !important;
+}
+.gridInputs{
+  opacity: 1;
+  transition: opacity 0.1s;
+}
+.gridInputs.hidden{
+  opacity: 0.4;
+}
+.gridInputs.hidden input{
+  cursor: not-allowed !important;
+}
+.setGridPerMonitorContainer{
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+.setGridPerMonitorContainer > label{
+  font-size: 13px;
+  font-weight: 500;
+  margin: 8px 0;
+}
+.setGridPerMonitorContainer > div label{
+  font-size: 16px;
+  font-weight: 500;
+}
+.setGridPerMonitorContainer > div input[type="number"], 
+.formTemplateGridInput .gridHiddenInput input{
+  width: 60px;
+  padding: 4px 6px;
+  background: var(--bg-3);
+  border: 2px solid var(--border);
+  border-radius: 4px;
+  color: var(--text-1);
+  font-size: 14px;
+  transition: border-color 0.1s;
+}
+.setGridPerMonitorContainer > div input[type="number"]:focus,
+.formTemplateGridInput .gridHiddenInput input:focus{
+  border-color: var(--accent);
+  outline: none;
+}
+.setGridPerMonitorContainer > div input[type=number]::-webkit-outer-spin-button,
+.setGridPerMonitorContainer > div input[type=number]::-webkit-inner-spin-button,
+.formTemplateGridInput .gridHiddenInput input[type=number]::-webkit-outer-spin-button,
+.formTemplateGridInput .gridHiddenInput input[type=number]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+.setGridPerMonitorContainer > div input[type=number],
+.formTemplateGridInput .gridHiddenInput input[type=number] {
+  -moz-appearance: textfield;
+  appearance: none;
+}
+.gridHiddenInput{
+  opacity: 1;
+  pointer-events: auto;
+  transition: opacity 0.1s;
+}
+.gridHiddenInput.hidden{
+  opacity: 0;
+  pointer-events: none;
+}
+.formTemplateGridInput{
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.formTemplateGridInput .gridHiddenInput{
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: 10px;
+}
+.tier {
+  background: var(--bg-2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 20px;
+  margin-bottom: 20px;
+}
+.tier.current {
+  opacity: 0.7;
+}
+.tier.highlight {
+  border-color: var(--accent);
+  box-shadow: 0 0 200px rgba(0, 120, 212, 0.4);
+}
+.tier > div:first-child {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+}
+.tier > div:first-child > h3 {
+  font-size: 20px;
+}
+.tier > div:first-child > span {
+  font-size: 24px;
+  font-weight: bold;
+  color: var(--accent);
+}
+.tier ul {
+  list-style: none;
+  margin-bottom: 20px;
+}
+.tier li {
+  padding: 8px 0;
+  font-size: 13px;
+}
+.tier button {
+  width: 100%;
+}
+.usage {
+  background: var(--bg-2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 20px;
+  margin-bottom: 20px;
+}
+.usage h3 {
+  font-size: 16px;
+  margin-bottom: 15px;
+}
+.usage div {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+}
+.usage div:nth-last-of-type(2) {
+  border-width: 2px;
+}
+.usage div:last-child {
+  border-bottom: none;
+}
+.licenseKeyLabel{
+  width: fit-content;
+}
+.licenseKeyInput {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.licenseKeyInput input[type="text"] {
+  flex: 1;
+  transition: border-color 0.1s;
+}
+.licenseKeyInput input[type="text"]:focus {
+  border-color: var(--accent);
+  outline: none;
+}
+.aboutCard {
+  background: var(--bg-2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 24px;
+}
+.aboutCard h3 {
+  font-size: 18px;
+  font-weight: 600;
+  margin: 0 0 20px 0;
+  color: var(--text-1);
+}
+.aboutCard > div {
+  display: flex;
+  flex-direction: column;
+}
+.aboutCard > div > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+}
+.aboutCard > div > div:last-child {
+  border-bottom: none;
+}
+.aboutCard > div > div > span:first-child {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-2);
+}
+.aboutCard > div > div > span:last-child {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-1);
+}
+.aboutButtons {
+  display: flex;
+  margin: 20px 0;
+}
+.aboutButtons .primaryButtonStyle{
+  margin-right: 10px;
+  margin-top: 10px;
+}
+.aboutButtons button{
+  flex: 1;
+}
+.note {
+  font-size: 12px;
+  color: var(--text-3);
+  margin-top: 10px;
+}
+
+
+
+
+/* .legalDocs {
+  border: 1px solid green;
+}
+.legalDocs > div {
+  border: 1px solid red;
+}  */
+.legalDocs > div:first-child > .legalDocHeader {
+  border-top-left-radius: 4px;
+  border-top-right-radius: 4px;
+}
+.legalDocs > div:last-child > .legalDocBody {
+  border-bottom-left-radius: 4px;
+  border-bottom-right-radius: 4px;
+}
+.legalDocHeader {
+  background-color: var(--bg-3);
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  font-size: 16px;
+  font-weight: bold;
+  display: flex;
+  justify-content: space-between;
+  cursor: pointer;
+}
+.legalDocHeader span{
+  transition: transform 0.05s ease;
+}
+.legalDocBody {
+  padding: 12px;
+  font-size: 14px;
+  border: 0px solid var(--border);
+  border-width: 0px 1px 1px 1px;
+  background: var(--bg-2);
+}

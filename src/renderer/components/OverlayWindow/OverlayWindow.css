@@ -1,0 +1,262 @@
+:root {
+    --bg-grid-cell: rgba(255, 255, 255, 0.05);
+    --bg-grid-cell-hover: rgba(255, 255, 255, 0.12);
+    --grid-gap: rgba(0, 0, 0, 0.3);
+    --widget-bg: rgba(60, 60, 60, 0.4);
+    --widget-border: rgb(160, 160, 160);
+    --close-btn-bg: rgb(60, 60, 60);
+    --close-btn-bg-hover: rgb(80, 80, 80);
+    --close-btn-text: #ffffff;
+}
+body {
+    width: 100vw;
+    height: 100vh;
+    transition: background-color 0.3s ease, opacity 0.3s ease;
+    overflow: hidden;
+}
+body.closing {
+    background-color: rgba(0, 0, 0, 0);
+    opacity: 0;
+}
+.overlayWindow {
+    height: 100vh;
+    width: 100vw;
+    position: relative;
+}
+.widget {
+    background-color: var(--widget-bg);
+    border: 4px solid var(--widget-border);
+    border-radius: 30px;
+    padding: 15px;
+    position: absolute;
+    left: 50%;
+    top: 5%;
+    transform: translateX(-50%);
+    z-index: 10;
+    cursor: default !important;
+    display: block;
+    transition: top 0.4s ease, opacity 0.4s ease, transform 0.4s ease;
+    user-select: none;
+    z-index: 1500;
+}
+body.closing .widget {
+    top: -10%;
+    opacity: 0;
+}
+.widget button {
+    background-color: var(--close-btn-bg);
+    border: none;
+    border-radius: 15px;
+    color: var(--close-btn-text);
+    padding: 8px;
+    font-size: 1.5rem;
+    aspect-ratio: 1 / 1;
+    width: 2.5rem;
+    transition: background-color 0.1s ease, transform 0.1s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.widget button:hover {
+    background-color: var(--close-btn-bg-hover);
+    cursor: pointer !important;
+    transform: scale(1.05);
+}
+.widget button:active {
+    transform: scale(0.95);
+}
+.overlayGrid {
+    display: grid;
+    height: 100vh;
+    width: 100vw;
+    background-color: var(--grid-gap);
+    padding: 3px;
+    z-index: 1;
+    position: fixed; 
+    top: 0;  
+    left: 0;
+}
+.gridCell {
+    padding: 3px;
+    transition: padding 0.15s ease;
+    position: relative;
+}
+.gridCell:hover {
+    padding: 0px;
+}
+.gridCell div {
+    width: 100%;
+    height: 100%;
+    background-color: var(--bg-grid-cell);
+    border-radius: 6px;
+    transition: background-color 0.2s ease, 
+                transform 0.15s ease,
+                box-shadow 0.2s ease;
+}
+.gridCell:hover div {
+    background-color: var(--bg-grid-cell-hover);
+    transform: scale(1.01);
+    box-shadow: 
+        0 2px 8px rgba(0, 0, 0, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+.gridCell.disabled{
+  pointer-events: none;
+}
+.overlayWindow::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: 
+    linear-gradient(rgba(255, 255, 255, 0.01) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.01) 1px, transparent 1px);
+  background-size: 50px 50px;
+  pointer-events: none;
+  opacity: 0.3;
+}
+.drawingCanvas {
+  z-index: 0;
+  position: fixed; 
+  top: 0; 
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+}
+.cursorCoordinates {
+  position: fixed;
+  color: #ffffff;
+  font-size: 14px;
+  background-color: rgba(0, 0, 0, 0.5);
+  padding: 2px 4px;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+.gridCell.selected div {
+  background-color: var(--accent-40) !important;
+  border: 2px solid var(--accent-80);
+  box-shadow: 
+    0 0 20px var(--accent-50),
+    inset 0 0 20px var(--accent-30);
+}
+
+.predictionPopup {
+  position: fixed;
+  top: 10%;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: var(--widget-bg);
+  border: 1px solid var(--widget-border);
+  border-radius: 8px;
+  padding: 16px 20px;
+  box-shadow: 0 6px 6px rgba(0, 0, 0, 0.5);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 300px;
+  backdrop-filter: blur(10px);
+  transition: opacity 0.3s ease, top 0.3s ease;
+  color: var(--text-1);
+  z-index: 1000;
+}
+.predictionPopup.hidden {
+  opacity: 0;
+  top: 6%;
+  pointer-events: none;
+}
+.predictionPopup.visible {
+  opacity: 1;
+  top: 8%;
+  pointer-events: auto;
+}
+.predictionPopup > hr {
+  border-color: var(--widget-border);
+  width: 100%;
+}
+.predictionHeader {
+  font-size: 0.95rem;
+  font-weight: 500;
+  letter-spacing: 0.2px;
+  white-space: nowrap;
+}
+
+.predictionPopup > hr {
+  border: none;
+  height: 1px;
+  background: var(--border);
+  width: 100%;
+  margin: 6px 0 10px 0;
+}
+.predictionData span {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-2);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+}
+.predictionData ul {
+  margin: 6px 0 0 0;
+  padding-left: 18px;
+}
+.predictionData li {
+  font-size: 0.85rem;
+  color: var(--text-2);
+  margin-bottom: 4px;
+  transition: color 0.15s ease;
+  white-space: nowrap;
+}
+.predictionData .box {
+  font-weight: 700;
+  font-size: 16px;
+  margin-top: 10px;
+  padding: 4px 10px;
+  border-radius: 6px;
+  border-width: 2px;
+  display: inline-block;
+}
+.predictionData .confidenceError {
+  color: var(--danger);
+  background: rgba(97, 0, 0, 0.519);
+  border: 1px solid rgba(232, 17, 35, 0.4);
+}
+.predictionData .confidenceWarning {
+  color: #ffd600;
+  background: rgb(93, 70, 0);
+  border: 1px solid rgba(255, 198, 27, 0.601);
+}
+.predictionConfirmation {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+  padding-top: 0;
+}
+.predictionConfirmation > button {
+  margin-top: 0;
+  opacity: 1;
+}
+
+.confidence-green {
+  display: inline-block;
+  color: #00e676;
+  text-shadow: 0 0 6px #00e67666;
+}
+
+.confidence-yellow {
+  display: inline-block;
+  color: #ffd600;
+  text-shadow: 0 0 6px #ffd60066;
+}
+
+.confidence-red {
+  display: inline-block;
+  color: #ff1744;
+  text-shadow: 0 0 6px #ff174466;
+}
+.gridOverlay {
+  transition: opacity 0.2s ease;
+  z-index: 100;
+}
+.disabledGridOverlay * {
+  cursor: not-allowed !important;
+  opacity: 0.6;
+}

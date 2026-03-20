@@ -1,0 +1,34 @@
+main {
+    background-color: #ffffff;
+    border-radius: 4px;
+    padding: 6px 0;
+    width: 100px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    align-items: center;
+}
+hr {
+    width: 90%;
+    height: 1px;
+    border: 0;
+    background: gray;
+    margin: 4px 0;
+}
+button {
+    width: 100%;
+    border: none;
+    outline: none;
+    background: transparent;
+    display: block;
+    text-align: left;
+    font-size: 16px;
+    padding: 2px 20px;
+    color: black;
+    font-family: "Segoe UI", sans-serif;
+}
+button:hover {
+    background-color: lightgray;
+    cursor: pointer;
+}
